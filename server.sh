@@ -35,7 +35,7 @@ main() {
     --arg port "$ENGINE_PORT" \
     '. += [{ name: $name, address: $address, broadcast: $broadcast, mac: $mac, port: $port }]')"
 
-  local CONFIG_PATH="~/.docker/config.json"
+  local CONFIG_PATH=~/.docker/config.json
   
   if [ -e $CONFIG_PATH ]; then
     local AUTH_REGISTRY=$(cat $CONFIG_PATH | jq --arg registry "$REGISTRY" '.auths[$registry]')
@@ -44,9 +44,9 @@ main() {
       docker run \
         --rm \
         --name sku \
-        -p $PORT:8080 \
-        -e ENGINES_SCHEMA=$ENGINES_SCHEMA \
-        -d $IMAGE
+        -p "${PORT}:8080" \
+        -e ENGINES_SCHEMA="${ENGINES_SCHEMA}" \
+        -d "${IMAGE}"
       exit 0
     fi
   fi

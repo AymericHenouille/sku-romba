@@ -35,22 +35,24 @@ main() {
     --arg port "$ENGINE_PORT" \
     '. += [{ name: $name, address: $address, broadcast: $broadcast, mac: $mac, port: $port }]')"
 
+  local CONFIG_PATH="~/.docker/config.json"
   
-  local AUTH_REGISTRY=$(cat ~/.docker/config.json | jq --arg registry "$REGISTRY" '.auths[$registry]')
-  if [[ $AUTH_REGISTRY != "null" ]]; then
-    docker pull $IMAGE
-    docker run \
-      -d \
-      --rm \
-      --name sku \
-      -p $PORT:8080 \
-      -e ENGINES_SCHEMA=$ENGINES_SCHEMA \
-      $IMAGE
-    exit 0
-  else
-    echo "You need to login the the $REGISTRY registry!"
-    exit 1
+  if [ -e $CONFIG_PATH ]; then
+    local AUTH_REGISTRY=$(cat $CONFIG_PATH | jq --arg registry "$REGISTRY" '.auths[$registry]')
+    if [[ $AUTH_REGISTRY != "null" ]]; then
+      docker pull $IMAGE
+      docker run \
+        --rm \
+        --name sku \
+        -p $PORT:8080 \
+        -e ENGINES_SCHEMA=$ENGINES_SCHEMA \
+        -d $IMAGE
+      exit 0
+    fi
   fi
+
+  echo "You need to login the the $REGISTRY registry!"
+  exit 1
 }
 
 main "$@"

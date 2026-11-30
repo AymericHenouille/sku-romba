@@ -33,7 +33,7 @@ main() {
     --arg broadcast "$ENGINE_BROADCAST" \
     --arg mac "$ENGINE_MAC" \
     --arg port "$ENGINE_PORT" \
-    '. += [{ name: $name, address: $address, broadcast: $broadcast, mac: $mac, port: $port }]')"
+    '. += [{ name: $name, address: $address, broadcast: $broadcast, mac: $mac, port: $port | tonumber }]')"
 
   local CONFIG_PATH=~/.docker/config.json
   

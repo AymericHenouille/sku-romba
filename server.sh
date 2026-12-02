@@ -44,8 +44,9 @@ main() {
       docker run \
         --rm \
         --name sku \
-        -p "${PORT}:8080" \
+        --network host \
         -e ENGINES_SCHEMA="${ENGINES_SCHEMA}" \
+        -e PORT="${PORT}" \
         -d "${IMAGE}"
       exit 0
     fi
